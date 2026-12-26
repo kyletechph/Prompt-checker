@@ -72,6 +72,9 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .missing em { font-style: normal; font-size: 13px; color: var(--accent); }
 .questions { display: grid; gap: 14px; margin-top: 20px; }
 .signin { margin-top: 0; }
+.use { margin-top: 6px; }
+.compare { margin-top: 8px; font-size: 20px; font-weight: 600; }
+.compare b.good { color: var(--good); } .compare b.mid { color: var(--mid); } .compare b.low { color: var(--low); }
 .feedback { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 footer { text-align: center; color: var(--faint); font-size: 12px; border-top: 1px solid var(--soft); padding: 20px 16px; }
 

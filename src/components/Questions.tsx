@@ -8,7 +8,7 @@ interface Props {
 }
 
 export default function Questions({ items, onDone, onCancel }: Props) {
-  const [answers, setAnswers] = useState<Record<string, string>>(() => Object.fromEntries(items.map((i) => [i.id, i.suggestion])));
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const first = useRef<HTMLInputElement>(null);
   useEffect(() => first.current?.focus(), []);
 
@@ -19,7 +19,7 @@ export default function Questions({ items, onDone, onCancel }: Props) {
 
   return (
     <form className="questions" onSubmit={submit} onKeyDown={(e) => e.key === "Escape" && onCancel()}>
-      <p className="hint">These are suggested answers, not facts from your prompt. Change any that are wrong, or clear a box to skip it.</p>
+      <p className="hint">Answer what you can and leave a box empty to skip it. The grey text is only an example: use it if it fits.</p>
       {items.map((item, i) => (
         <div key={item.id}>
           <label htmlFor={`q-${item.id}`}>{item.question}</label>
@@ -28,14 +28,29 @@ export default function Questions({ items, onDone, onCancel }: Props) {
             ref={i === 0 ? first : undefined}
             className="input"
             autoComplete="off"
-            onFocus={(e) => e.target.select()}
+            placeholder={item.suggestion}
             value={answers[item.id] ?? ""}
             onChange={(e) => setAnswers({ ...answers, [item.id]: e.target.value })}
           />
+          <button
+            type="button"
+            className="pill accent use"
+            aria-label={`Use suggestion for ${item.label}`}
+            onClick={() => setAnswers((a) => ({ ...a, [item.id]: item.suggestion }))}
+          >
+            Use this
+          </button>
         </div>
       ))}
       <div className="row">
         <button type="submit" className="btn">Add to my prompt</button>
+        <button
+          type="button"
+          className="btn alt"
+          onClick={() => setAnswers((a) => Object.fromEntries(items.map((i) => [i.id, a[i.id]?.trim() ? a[i.id] : i.suggestion])))}
+        >
+          Use all suggestions
+        </button>
         <button type="button" className="btn alt" onClick={onCancel}>Cancel</button>
       </div>
     </form>

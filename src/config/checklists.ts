@@ -13,7 +13,7 @@ export interface Item {
   weight: number;
   hint: string;
   question: string;
-  /** Pre-filled answer for "Add what's missing". The user can edit or clear it. */
+  /** Example answer offered in "Add what's missing". Used only if the user chooses it. */
   suggestion: string;
   section: Section;
   keywords: string[];
