@@ -32,7 +32,8 @@ export default function Home({ theme, onToggleTheme }: { theme: "dark" | "light"
   const result = scorePrompt(prompt, field);
   const current = improved && improved.from === prompt ? improved.text : null;
   const source = current ?? prompt;
-  const stillMissing = scorePrompt(source, field).missing;
+  const after = scorePrompt(source, field);
+  const stillMissing = after.missing;
   const [tone, label] = rating(result.score);
 
   useEffect(() => {
@@ -207,6 +208,11 @@ export default function Home({ theme, onToggleTheme }: { theme: "dark" | "light"
         {current !== null && (
           <section className="card">
             <label htmlFor="improved">Improved prompt</label>
+            <p className="compare">
+              Score: <span className="sr-only">before </span>{result.score} <span aria-hidden="true">→</span>
+              <span className="sr-only"> after </span> <b className={rating(after.score)[0]}>{after.score}</b>
+            </p>
+            <p className="hint">This measures completeness only, so check that the added details are right.</p>
             <textarea id="improved" ref={output} rows={10} value={current} onChange={(e) => setImproved({ from: prompt, text: e.target.value })} />
             <div className="row">
               <button type="button" className="btn" onClick={() => copy(current, "Copied.")}>Copy</button>

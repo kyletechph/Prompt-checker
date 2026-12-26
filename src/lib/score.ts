@@ -28,11 +28,13 @@ export function matches(text: string, item: Item) {
     item.keywords.some((k) => k.trim() !== "" && hasKeyword(text, k)) ||
     (item.patterns ?? []).some((p) => p.test(text)) ||
     // A line such as "Expected result: …", which is how answered questions are added.
-    new RegExp(`^[\\s\\-*]*${escape(item.label)}\\s*:\\s*\\S`, "im").test(text)
+    new RegExp(`^[ \\t\\-*]*${escape(item.label)}[ \\t]*:[ \\t]*\\S`, "im").test(text)
   );
 }
 
-export function scorePrompt(text: string, field: Field): Result {
+export function scorePrompt(input: string, field: Field): Result {
+  // Headings added by Paraphrase are not something the writer said.
+  const text = input.replace(/^(Goal|Details|Style|Limits):[ \t]*$/gm, "");
   const words = countWords(text);
   const items = field.items.filter((i) => i.weight > 0);
   if (!text.trim()) return { status: "empty", score: 0, words, found: [], missing: items };

@@ -80,3 +80,11 @@ describe("suggested answers", () => {
     expect(f.items.filter((i) => !i.suggestion?.trim()).map((i) => i.id)).toEqual([]);
   });
 });
+
+describe("paraphrase headings", () => {
+  it.each(DEFAULT_CHECKLISTS)("$name: the added headings don't raise the score", (f) => {
+    const plain = "Please help me with this one today";
+    const headed = `Goal:\n- ${plain}\n\nDetails:\n- ${plain}\n\nStyle:\n- ${plain}\n\nLimits:\n- ${plain}`;
+    expect(scorePrompt(headed, f).found).toEqual(scorePrompt(plain, f).found);
+  });
+});
